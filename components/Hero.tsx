@@ -1,145 +1,77 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-
-const stats = [
-  { value: '8+', label: 'Years Exploring Tech' },
-  { value: '6+', label: 'Projects Shipped' },
-  { value: '50k+', label: 'Lines of Code' },
-  { value: '4+', label: 'Certificates Earned' },
-];
+import Navbar from './Navbar';
 
 export default function Hero() {
+  const [hovered, setHovered] = useState(false);
+
   return (
     <section
-      id="main-content"
-      className="relative min-h-screen flex items-center overflow-hidden bg-water-deep text-white"
+      id="hero"
+      className="relative h-screen min-h-[700px] w-full overflow-hidden bg-gradient-to-b from-black via-neutral-900 to-neutral-700"
     >
-      <div className="water-canvas">
-        <div className="water-glow" />
-        <div className="water-glow" />
-        <div className="water-glow" />
-      </div>
+      <Navbar />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-28 grid lg:grid-cols-2 gap-12 items-center w-full">
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="glass p-6 mb-8 max-w-md font-mono text-sm"
-          >
-            <div className="flex gap-2 mb-4">
-              <span className="w-3 h-3 rounded-full bg-white/20" />
-              <span className="w-3 h-3 rounded-full bg-white/20" />
-              <span className="w-3 h-3 rounded-full bg-white/20" />
-            </div>
-            <div className="space-y-1.5 text-white/60">
-              <div>$ <span className="text-water-light">whoami</span></div>
-              <div className="text-white/90">&gt; Hem Narayan Ram</div>
-              <div>$ <span className="text-water-light">location</span></div>
-              <div className="text-white/90">&gt; Kathmandu, Nepal</div>
-              <div>$ <span className="text-water-light">contact</span></div>
-              <div className="text-white/90">&gt; tg3300659@gmail.com</div>
-              <div>$ <span className="text-water-light">current_focus</span></div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-water-light animate-pulse" />
-                <span className="text-water-light">building android app &amp; webapp</span>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.6 }}
-            className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-4"
-          >
-            Hem Narayan Ram
-          </motion.h1>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-water-light font-mono text-lg mb-6"
-          >
-            Self-Taught Developer &amp; Digital Creator
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="text-white/60 max-w-md mb-8 leading-relaxed"
-          >
-            Class 11 student building real software since class 9 — websites, apps, and
-            AI-assisted tools, all self-taught.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="flex flex-wrap gap-4 mb-8"
-          >
-            <a href="#projects" className="btn-glass btn-primary px-7 py-3 text-sm font-semibold">
-              View Projects
-            </a>
-            <a href="#contact" className="btn-glass px-7 py-3 text-sm font-semibold">
-              Contact Me
-            </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-lg"
-          >
-            {stats.map((s) => (
-              <div key={s.label} className="glass p-4 text-center">
-                <div className="text-water-light font-mono text-2xl font-bold">{s.value}</div>
-                <div className="text-white/40 text-[0.65rem] font-mono uppercase tracking-wider mt-1 leading-tight">
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.3, duration: 0.7 }}
-          className="flex justify-center"
-        >
-          <div className="relative group">
-            <div className="absolute -inset-4 bg-gradient-to-tr from-water/30 to-indigo-500/20 rounded-3xl blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/assets/profile.jpg"
-                alt="Hem Narayan Ram"
-                className="w-full h-auto block max-w-[340px] grayscale contrast-105 group-hover:grayscale-0 transition-all duration-700"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = '/assets/profile-fallback.svg';
-                }}
-              />
-            </div>
-          </div>
-        </motion.div>
-      </div>
-
-      <motion.div
+      {/* Big faded background text */}
+      <motion.h1
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"
+        transition={{ duration: 1.2, delay: 0.3 }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[18vw] md:text-[13vw] font-semibold text-neutral-500/30 select-none pointer-events-none leading-none tracking-tight z-0"
       >
-        <svg className="w-6 h-6 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
+        Hi! I&apos;m Ram
+      </motion.h1>
+
+      {/* Character image with hover crossfade */}
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.2 }}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 flex justify-center items-end h-[85%]"
+      >
+        <div className="relative h-full flex justify-center items-end">
+          <img
+            src="/assets/hero1.png"
+            alt="Ram"
+            className={`h-full w-auto max-h-[92vh] object-contain object-bottom transition-opacity duration-700 ${
+              hovered ? 'opacity-0' : 'opacity-100'
+            }`}
+            style={{ filter: 'drop-shadow(0 0 60px rgba(0,0,0,0.6))' }}
+          />
+          <img
+            src="/assets/hero2.png"
+            alt="Ram samurai"
+            className={`absolute bottom-0 h-full w-auto max-h-[92vh] object-contain object-bottom transition-opacity duration-700 ${
+              hovered ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ filter: 'drop-shadow(0 0 60px rgba(0,0,0,0.6))' }}
+          />
+        </div>
+      </motion.div>
+
+      {/* Bottom-left buttons */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.8 }}
+        className="absolute bottom-10 left-6 md:left-12 z-20 flex gap-3"
+      >
+        <a
+          href="#contact"
+          className="px-7 py-2.5 rounded-md border border-white/30 text-white text-sm hover:bg-white/10 transition-all backdrop-blur-sm"
+        >
+          Contact
+        </a>
+        <a
+          href="#about"
+          className="px-7 py-2.5 rounded-md border border-white/30 text-white text-sm hover:bg-white/10 transition-all backdrop-blur-sm"
+        >
+          Who I&apos;m
+        </a>
       </motion.div>
     </section>
   );

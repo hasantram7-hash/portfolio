@@ -16,6 +16,10 @@
     "rootDir": "./",
     "resolveJsonModule": true,
     "allowJs": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    },
     "noEmit": true,
     "incremental": true,
     "isolatedModules": true,

@@ -1,121 +1,89 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import {
-  Bot,
-  Zap,
-  Brain,
-  BarChart3,
-  Shield,
-  Globe,
-} from 'lucide-react';
 
 const services = [
   {
-    icon: Bot,
-    title: 'Custom AI Agents',
-    description: 'Autonomous agents that handle complex tasks end-to-end. From customer support to data analysis, our agents work 24/7 without supervision.',
-    color: 'from-blue-500 to-cyan-500',
+    icon: (
+      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+      </svg>
+    ),
+    title: 'Frontend Development',
+    description:
+      'I build modern and interactive websites using React, HTML, CSS, JavaScript, Node.Js, Php, MySql and Next.js.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'PHP', 'MySql', 'Next.js'],
   },
   {
-    icon: Zap,
-    title: 'Workflow Automation',
-    description: 'Connect your tools and automate repetitive processes. Reduce manual work by 80% with intelligent workflows that adapt to your business.',
-    color: 'from-purple-500 to-pink-500',
+    icon: (
+      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11.049 2.927c.309 0 .618 0 .927 0s.618 0 .927 0a3.014 3.014 0 013.049 3.048 3.014 3.014 0 01-3.048 3.048c-.309 0-.618 0-.927 0s-.618 0-.927 0a3.014 3.014 0 01-3.048-3.048 3.014 3.014 0 013.048-3.047zM3.905 8.771a6.002 6.002 0 00-1.17-2.353 1.017 1.017 0 01-1.13-1.13c0-1.014.393-2.026 1.113-2.857.73-.843 1.678-1.268 2.62-1.268s1.89.424 2.62 1.268a6.002 6.002 0 011.113 2.857c0 .38-.154.743-.39 1.063a1.017 1.017 0 01-1.328-.001c-.465.319-.805.679-1.012 1.09a5.997 5.997 0 00-1.221 2.354c-.083.305-.162.608-.224.909a1.006 1.006 0 01-1.617 1.617c-.301-.062-.604-.14-.907-.225zM15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+    ),
+    title: 'UI Design',
+    description:
+      'Creating clean and modern user interfaces with focus on design and usability.',
+    tags: ['HTML', 'CSS', 'Tailwind'],
   },
   {
-    icon: Brain,
-    title: 'ML Model Deployment',
-    description: 'Production-ready machine learning models with monitoring, retraining pipelines, and A/B testing built in. From prototype to scale.',
-    color: 'from-green-500 to-teal-500',
-  },
-  {
-    icon: BarChart3,
-    title: 'Data Intelligence',
-    description: 'Transform raw data into actionable insights. Automated reporting, predictive analytics, and real-time dashboards for decision making.',
-    color: 'from-orange-500 to-red-500',
-  },
-  {
-    icon: Shield,
-    title: 'AI Security & Compliance',
-    description: 'Enterprise-grade security for your AI systems. PII detection, access controls, audit trails, and compliance automation built-in.',
-    color: 'from-indigo-500 to-blue-500',
-  },
-  {
-    icon: Globe,
-    title: 'Multi-Language Support',
-    description: 'Deploy globally with automatic translation, localization, and cultural adaptation. Your AI speaks your customers\' language.',
-    color: 'from-teal-500 to-cyan-500',
+    icon: (
+      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+    ),
+    title: 'Web Applications',
+    description:
+      'Building modern web applications with dynamic features and smooth performance.',
+    tags: ['HTML', 'CSS', 'API'],
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as const },
-  },
-};
-
 export default function Services() {
   return (
-    <section className="py-24 md:py-32 px-6 bg-white">
-      <div className="max-w-6xl mx-auto">
+    <section id="services" className="py-24 md:py-32 px-6 bg-neutral-50">
+      <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="inline-block px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-medium mb-4">
-            Our Services
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
-            AI Solutions That{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Deliver Results
-            </span>
+          <h2 className="text-5xl md:text-6xl font-serif font-bold text-black mb-4 tracking-tight">
+            Services
           </h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            End-to-end AI implementation tailored to your business. No templates, no compromise.
-          </p>
+          <div className="w-16 h-[2px] bg-black mx-auto rounded-full" />
         </motion.div>
 
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          className="grid md:grid-cols-3 gap-8"
         >
-          {services.map((service) => (
-            <motion.article
-              key={service.title}
-              variants={itemVariants}
-              className="group relative p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-slate-200 transition-all duration-500 hover:shadow-xl hover:-translate-y-1"
+          {services.map((s) => (
+            <motion.div
+              key={s.title}
+              whileHover={{ y: -6 }}
+              className="p-8 rounded-xl border border-white/50 bg-white/70 backdrop-blur shadow-sm hover:bg-white transition-all duration-500"
             >
-              <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-5 transition-opacity duration-500 rounded-2xl" />
-              <div className="relative z-10">
-                <motion.div
-                  whileHover={{ scale: 1.1, rotate: 3 }}
-                  className="w-14 h-14 rounded-xl bg-white/80 backdrop-blur-sm flex items-center justify-center mb-6 border border-slate-100"
-                >
-                  <service.icon className="w-7 h-7 text-slate-700" />
-                </motion.div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
-                <p className="text-slate-600 leading-relaxed">{service.description}</p>
+              <div className="w-12 h-12 rounded-lg bg-black flex items-center justify-center mb-6">
+                {s.icon}
               </div>
-            </motion.article>
+              <h3 className="text-xl font-serif font-bold text-black mb-3">{s.title}</h3>
+              <p className="text-neutral-600 text-sm leading-relaxed mb-5">
+                {s.description}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {s.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1 rounded-full bg-black text-white text-[0.75rem] font-medium tracking-tight uppercase"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           ))}
         </motion.div>
       </div>
