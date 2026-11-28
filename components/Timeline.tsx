@@ -1,9 +1,19 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { timeline } from '../lib/data';
+import { getData } from '../lib/data';
 
 export default function Timeline() {
+  const [data, setData] = useState(getData());
+  const { timeline } = data;
+
+  useEffect(() => {
+    const onUpdate = () => setData(getData());
+    window.addEventListener('portfolio-updated', onUpdate);
+    return () => window.removeEventListener('portfolio-updated', onUpdate);
+  }, []);
+
   return (
     <section className="py-24 md:py-32 px-6 bg-slate-50">
       <div className="max-w-3xl mx-auto">

@@ -1,9 +1,19 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { skills } from '../lib/data';
+import { getData } from '../lib/data';
 
 export default function Skills() {
+  const [data, setData] = useState(getData());
+  const { skills } = data;
+
+  useEffect(() => {
+    const onUpdate = () => setData(getData());
+    window.addEventListener('portfolio-updated', onUpdate);
+    return () => window.removeEventListener('portfolio-updated', onUpdate);
+  }, []);
+
   const categories = [...new Set(skills.map((s) => s.category))];
 
   return (

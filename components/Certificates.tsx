@@ -1,9 +1,19 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { certificates } from '../lib/data';
+import { getData } from '../lib/data';
 
 export default function Certificates() {
+  const [data, setData] = useState(getData());
+  const { certificates } = data;
+
+  useEffect(() => {
+    const onUpdate = () => setData(getData());
+    window.addEventListener('portfolio-updated', onUpdate);
+    return () => window.removeEventListener('portfolio-updated', onUpdate);
+  }, []);
+
   return (
     <section className="py-24 md:py-32 px-6 bg-white">
       <div className="max-w-6xl mx-auto">
