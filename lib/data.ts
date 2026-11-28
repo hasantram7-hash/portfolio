@@ -226,3 +226,47 @@ export const projects: Project[] = getData().projects;
 export const certificates = getData().certificates;
 export const writing = getData().writing;
 export const socials = getData().socials;
+
+export type HeroSection = {
+  heading: string;
+  subheading: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  ctaText: string;
+  ctaLink: string;
+  secondaryText?: string;
+  secondaryLink?: string;
+  badge?: string;
+  gradient?: string;
+};
+
+export const hero1: HeroSection = {
+  heading: 'Hem Narayan Ram',
+  subheading: 'Self-Taught Developer & Digital Creator',
+  description:
+    'Class 11 student building real software since class 9 — websites, apps, and AI-assisted tools, all self-taught.',
+  image: '/assets/profile.jpg',
+  imageAlt: 'Hem Narayan Ram',
+  ctaText: 'View Projects',
+  ctaLink: '/#projects',
+  secondaryText: 'Contact Me',
+  secondaryLink: '/#contact',
+  badge: 'Available for Opportunities',
+  gradient: 'from-blue-600 to-indigo-900',
+};
+
+export const hero2: HeroSection = {
+  heading: 'Things I Build',
+  subheading: 'Projects that solve real problems',
+  description:
+    'From computer vision to mobile apps, I ship end-to-end projects. Here are some of my featured works.',
+  image: '/assets/hero2.png',
+  imageAlt: 'Project showcase',
+  ctaText: 'Explore Projects',
+  ctaLink: '/#projects',
+  secondaryText: 'Read Case Studies',
+  secondaryLink: '/#writing',
+  badge: 'Latest Work',
+  gradient: 'from-purple-600 to-pink-600',
+};

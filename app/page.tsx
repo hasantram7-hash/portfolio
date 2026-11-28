@@ -1,6 +1,7 @@
 'use client';
 
-import Hero from '../components/Hero';
+import Hero1 from '../components/Hero1';
+import Hero2 from '../components/Hero2';
 import About from '../components/About';
 import Timeline from '../components/Timeline';
 import Skills from '../components/Skills';
@@ -13,7 +14,8 @@ import Footer from '../components/Footer';
 export default function Home() {
   return (
     <main className="min-h-screen bg-white">
-      <Hero />
+      <Hero1 />
+      <Hero2 />
       <About />
       <Timeline />
       <Skills />
