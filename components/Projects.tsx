@@ -20,108 +20,93 @@ export default function Projects() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="inline-block px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-medium mb-4">
-            Projects
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
-            Things I&rsquo;ve Shipped
+          <h2 className="text-5xl md:text-6xl font-serif font-bold text-black mb-4">
+            Project
           </h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            A camera-based web app that tracks both hands in real time — make a rectangle frame with your hands
-            and pinch thumb-to-pinky to cycle through visual portal effects, then record and download the result.
-          </p>
+          <div className="w-16 h-[2px] bg-neutral-400 mx-auto" />
         </motion.div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="grid sm:grid-cols-2 gap-8"
-        >
-          {projects.map((project) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((p, i) => (
             <motion.article
-              key={project.title}
-              variants={itemVariants}
-              className="relative group rounded-3xl overflow-hidden border border-slate-100 bg-slate-50/50 hover:border-white transition-all duration-500 hover:shadow-2xl hover:-translate-y-2"
+              key={p.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
+              whileHover={{ y: -8 }}
+              className="group flex flex-col rounded-2xl border border-neutral-200 bg-white overflow-hidden shadow-sm hover:shadow-2xl transition-shadow duration-500"
             >
-              <div className="relative h-64 overflow-hidden bg-gradient-to-br from-water/20 to-indigo-100/40">
-                <div className="absolute inset-0 bg-slate-200 flex items-center justify-center">
-                  <svg className="w-16 h-16 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                  <div className="flex flex-wrap gap-2">
-                    {project.badges.map((b) => (
-                      <span
-                        key={b}
-                        className={`px-3 py-1 rounded-full text-[0.65rem] font-bold tracking-wider uppercase transition-all
-                        ${b === 'Live' ? 'bg-green-100 text-green-800' : b === 'AI-Powered' ? 'bg-purple-100 text-purple-800' : b === 'Open Source' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-800'}
-                      `}
-                      >
-                        {b}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+              {/* Thumbnail */}
+              <div className="relative h-44 overflow-hidden bg-gradient-to-br from-neutral-900 to-neutral-700 flex items-center justify-center">
+                {p.gallery?.[0]?.url ? (
+                  <img
+                    src={p.gallery[0].url}
+                    alt={p.title}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).style.display = 'none';
+                    }}
+                  />
+                ) : null}
+                <span className="absolute font-serif text-2xl text-white/80 px-4 text-center leading-tight">
+                  {p.title}
+                </span>
               </div>
 
-              <div className="p-8">
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{project.title}</h3>
-                <p className="text-slate-600 text-sm mb-4 leading-relaxed">
-                  {project.description}
+              <div className="flex flex-col flex-1 p-6">
+                <h3 className="text-xl font-serif font-bold text-black mb-2">{p.title}</h3>
+                <p className="text-neutral-600 text-sm leading-relaxed mb-5 line-clamp-3">
+                  {p.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tags.map((tag) => (
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {p.tags.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 rounded-full border border-slate-200 bg-white text-slate-600 text-xs font-medium hover:border-water-light hover:text-water hover:bg-water/5 transition-all duration-200"
+                      className="px-3 py-1 rounded-full bg-black text-white text-[0.7rem] font-medium"
                     >
                       {tag}
                     </span>
                   ))}
+                  {p.tags.length > 3 && (
+                    <span className="px-3 py-1 rounded-full bg-black/70 text-white text-[0.7rem] font-medium">
+                      +{p.tags.length - 3}
+                    </span>
+                  )}
                 </div>
 
-                <div className="flex gap-3">
-                  {project.link && (
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="flex-1 btn-glass px-4 py-2 text-sm font-semibold text-center hover:bg-white/50 transition-colors">
+                <div className="mt-auto flex gap-3">
+                  {p.github ? (
+                    <a
+                      href={p.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-2 rounded-lg border border-black text-black text-sm font-medium text-center hover:bg-black hover:text-white transition-colors"
+                    >
+                      GitHub
+                    </a>
+                  ) : null}
+                  {p.link ? (
+                    <a
+                      href={p.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-2 rounded-lg border border-black text-black text-sm font-medium text-center hover:bg-black hover:text-white transition-colors"
+                    >
                       Live Demo
                     </a>
-                  )}
-                  {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-lg border border-slate-200 text-slate-600 text-sm font-medium hover:border-water-light hover:text-water hover:bg-white transition-all duration-200">
-                      Source
-                    </a>
-                  )}
+                  ) : null}
                 </div>
               </div>
             </motion.article>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
 }
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as const },
-  },
-};

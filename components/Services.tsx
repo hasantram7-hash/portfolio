@@ -5,87 +5,70 @@ import { motion } from 'framer-motion';
 const services = [
   {
     icon: (
-      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+      <svg className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
       </svg>
     ),
     title: 'Frontend Development',
     description:
       'I build modern and interactive websites using React, HTML, CSS, JavaScript, Node.Js, Php, MySql and Next.js.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'PHP', 'MySql', 'Next.js'],
   },
   {
     icon: (
-      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11.049 2.927c.309 0 .618 0 .927 0s.618 0 .927 0a3.014 3.014 0 013.049 3.048 3.014 3.014 0 01-3.048 3.048c-.309 0-.618 0-.927 0s-.618 0-.927 0a3.014 3.014 0 01-3.048-3.048 3.014 3.014 0 013.048-3.047zM3.905 8.771a6.002 6.002 0 00-1.17-2.353 1.017 1.017 0 01-1.13-1.13c0-1.014.393-2.026 1.113-2.857.73-.843 1.678-1.268 2.62-1.268s1.89.424 2.62 1.268a6.002 6.002 0 011.113 2.857c0 .38-.154.743-.39 1.063a1.017 1.017 0 01-1.328-.001c-.465.319-.805.679-1.012 1.09a5.997 5.997 0 00-1.221 2.354c-.083.305-.162.608-.224.909a1.006 1.006 0 01-1.617 1.617c-.301-.062-.604-.14-.907-.225zM15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      <svg className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197" />
       </svg>
     ),
     title: 'UI Design',
     description:
       'Creating clean and modern user interfaces with focus on design and usability.',
-    tags: ['HTML', 'CSS', 'Tailwind'],
   },
   {
     icon: (
-      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      <svg className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
       </svg>
     ),
     title: 'Web Applications',
     description:
       'Building modern web applications with dynamic features and smooth performance.',
-    tags: ['HTML', 'CSS', 'API'],
   },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 md:py-32 px-6 bg-neutral-50">
-      <div className="max-w-7xl mx-auto">
+    <section id="services" className="py-24 md:py-32 px-6 bg-neutral-100">
+      <div className="max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl font-serif font-bold text-black mb-4 tracking-tight">
+          <h2 className="text-5xl md:text-6xl font-serif font-bold text-black mb-4">
             Services
           </h2>
-          <div className="w-16 h-[2px] bg-black mx-auto rounded-full" />
+          <div className="w-16 h-[2px] bg-neutral-400 mx-auto" />
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          className="grid md:grid-cols-3 gap-8"
-        >
-          {services.map((s) => (
+        <div className="grid md:grid-cols-3 gap-8">
+          {services.map((s, i) => (
             <motion.div
               key={s.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
               whileHover={{ y: -6 }}
-              className="p-8 rounded-xl border border-white/50 bg-white/70 backdrop-blur shadow-sm hover:bg-white transition-all duration-500"
+              className="text-center p-10 rounded-2xl bg-white/60 backdrop-blur-sm border border-white/80 shadow-md hover:shadow-xl transition-all duration-500"
             >
-              <div className="w-12 h-12 rounded-lg bg-black flex items-center justify-center mb-6">
-                {s.icon}
-              </div>
-              <h3 className="text-xl font-serif font-bold text-black mb-3">{s.title}</h3>
-              <p className="text-neutral-600 text-sm leading-relaxed mb-5">
-                {s.description}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {s.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 rounded-full bg-black text-white text-[0.75rem] font-medium tracking-tight uppercase"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              <div className="flex justify-center mb-6 text-black">{s.icon}</div>
+              <h3 className="text-2xl font-serif font-bold text-black mb-4">{s.title}</h3>
+              <p className="text-neutral-600 text-sm leading-relaxed">{s.description}</p>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

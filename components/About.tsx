@@ -4,9 +4,21 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { getData } from '../lib/data';
 
+const techStack = [
+  { name: 'JavaScript', slug: 'javascript/javascript-original' },
+  { name: 'React', slug: 'react/react-original' },
+  { name: 'Java', slug: 'java/java-original' },
+  { name: 'MySQL', slug: 'mysql/mysql-original' },
+  { name: 'PHP', slug: 'php/php-original' },
+  { name: 'Node.js', slug: 'nodejs/nodejs-original' },
+  { name: 'Express', slug: 'express/express-original' },
+  { name: 'MongoDB', slug: 'mongodb/mongodb-original' },
+  { name: 'Git', slug: 'git/git-original' },
+];
+
 export default function About() {
   const [data, setData] = useState(getData());
-  const { about } = data;
+  const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
     const onUpdate = () => setData(getData());
@@ -15,72 +27,79 @@ export default function About() {
   }, []);
 
   return (
-    <section className="py-24 md:py-32 px-6 bg-white">
+    <section id="about" className="py-24 md:py-32 px-6 bg-neutral-100">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="inline-block px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-medium mb-4">
+          <h2 className="text-5xl md:text-6xl font-serif font-bold text-black mb-4">
             About Me
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
-            Self-taught, project by project.
           </h2>
+          <div className="w-16 h-[2px] bg-neutral-400 mx-auto" />
         </motion.div>
 
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Portrait — hover flips to samurai */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 space-y-8"
+            className="flex justify-center"
           >
-            {about.map((para, i) => (
-              <motion.p
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="text-slate-600 text-lg leading-relaxed"
-              >
-                {para}
-              </motion.p>
-            ))}
+            <div
+              onMouseEnter={() => setHovered(true)}
+              onMouseLeave={() => setHovered(false)}
+              className="relative w-full max-w-[380px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl cursor-pointer bg-neutral-900"
+            >
+              <img
+                src="/assets/hero1.png"
+                alt={data.profile.name}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out ${
+                  hovered ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+              <img
+                src="/assets/hero2.png"
+                alt={`${data.profile.name} alternate`}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out ${
+                  hovered ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            </div>
           </motion.div>
 
+          {/* Bio + tech stack */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-5 space-y-6"
           >
-            <div className="glass p-6 rounded-2xl">
-              <h3 className="text-lg font-bold text-slate-900 mb-4">Profile</h3>
-              <div className="space-y-3 text-sm">
-                <div className="flex justify-between border-b border-slate-100 pb-2">
-                  <span className="text-slate-500">Name</span>
-                  <span className="text-slate-900 font-medium">{getData().profile.name}</span>
-                </div>
-                <div className="flex justify-between border-b border-slate-100 pb-2">
-                  <span className="text-slate-500">Location</span>
-                  <span className="text-slate-900 font-medium">{getData().profile.location}</span>
-                </div>
-                <div className="flex justify-between border-b border-slate-100 pb-2">
-                  <span className="text-slate-500">Focus</span>
-                  <span className="text-slate-900 font-medium">Websites, Apps, AI Agents</span>
-                </div>
-              </div>
+            <div className="space-y-4 mb-10">
+              {data.about.map((para, i) => (
+                <p key={i} className="text-neutral-700 leading-relaxed">
+                  {para}
+                </p>
+              ))}
             </div>
 
-            <div className="grid grid-cols-3 gap-3 text-center">
-              {getData().stats.map((s, i) => (
-                <div key={i} className="glass p-4 rounded-xl">
-                  <div className="text-water-light font-mono text-2xl font-bold mb-1">{s.value}</div>
-                  <div className="text-slate-400 text-xs font-mono uppercase tracking-wider">{s.label}</div>
+            <div className="grid grid-cols-5 sm:grid-cols-9 gap-3">
+              {techStack.map((t) => (
+                <div key={t.name} className="flex items-center justify-center">
+                  <img
+                    src={`https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${t.slug}.svg`}
+                    alt={t.name}
+                    title={t.name}
+                    className="w-8 h-8 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).style.visibility = 'hidden';
+                    }}
+                  />
                 </div>
               ))}
             </div>

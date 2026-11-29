@@ -1,29 +1,27 @@
 'use client';
 
-import Hero1 from '../components/Hero1';
-import Hero2 from '../components/Hero2';
+import Navbar from '../components/Navbar';
+import Hero from '../components/Hero';
 import About from '../components/About';
-import Timeline from '../components/Timeline';
-import Skills from '../components/Skills';
 import Projects from '../components/Projects';
-import Certificates from '../components/Certificates';
-import Writing from '../components/Writing';
-import CTA from '../components/CTA';
+import Services from '../components/Services';
+import Contact from '../components/Contact';
 import Footer from '../components/Footer';
+import SmoothScroll from '../components/SmoothScroll';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <main className="min-h-screen bg-white">
-      <Hero1 />
-      <Hero2 />
-      <About />
-      <Timeline />
-      <Skills />
-      <Projects />
-      <Certificates />
-      <Writing />
-      <CTA />
+    <div className="bg-white min-h-screen text-black">
+      <SmoothScroll />
+      <Navbar />
+      <Hero />
+      <div id="main-content" className="relative z-10">
+        <About />
+        <Projects />
+        <Services />
+        <Contact />
+      </div>
       <Footer />
-    </main>
+    </div>
   );
 }

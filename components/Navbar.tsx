@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { getData } from '../lib/data';
 
 const links = [
   { name: 'Home', href: '#hero' },
@@ -19,12 +20,6 @@ const iconPaths: Record<string, string> = {
     'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.64h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.57 4.78 5.9V21h-4v-5.6c0-1.34-.02-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9V9Z',
 };
 
-const socials = [
-  { key: 'github', href: 'https://github.com', label: 'GitHub' },
-  { key: 'instagram', href: 'https://instagram.com', label: 'Instagram' },
-  { key: 'linkedin', href: 'https://linkedin.com', label: 'LinkedIn' },
-];
-
 function SocialIcon({ name, className }: { name: string; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -36,6 +31,7 @@ function SocialIcon({ name, className }: { name: string; className?: string }) {
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const data = getData();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -43,17 +39,19 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const socials = data.socials
+    .filter((s) => iconPaths[s.icon] && ['GitHub', 'Instagram', 'LinkedIn'].includes(s.platform))
+    .map((s) => ({ key: s.icon, href: s.url, label: s.platform }));
+
   return (
     <nav
-      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-6xl rounded-full px-6 py-3 backdrop-blur-xl transition-all duration-300 ${
-        scrolled
-          ? 'bg-neutral-900/80 border border-white/10 shadow-2xl'
-          : 'bg-neutral-900/60 border border-white/10 shadow-lg'
+      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-5xl rounded-full px-6 py-3 backdrop-blur-xl border border-white/10 transition-all duration-300 ${
+        scrolled ? 'bg-neutral-900/85 shadow-2xl' : 'bg-neutral-900/55 shadow-lg'
       }`}
     >
       <div className="flex items-center justify-between">
-        <a href="#hero" className="text-xl font-bold text-white tracking-tight">
-          a mine
+        <a href="#hero" className="text-lg font-semibold text-white tracking-tight">
+          {data.profile.name.split(' ')[0].toLowerCase()}
         </a>
 
         <div className="hidden md:flex items-center gap-7 text-[0.82rem] font-medium text-white/70">
